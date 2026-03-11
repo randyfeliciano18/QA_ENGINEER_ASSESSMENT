@@ -1,0 +1,32 @@
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('https://www.saucedemo.com/');
+  await page.locator('[data-test="username"]').dblclick();
+  await page.locator('[data-test="username"]').fill('standard_user');
+  await page.locator('[data-test="password"]').click();
+  await page.locator('[data-test="password"]').click();
+  await page.locator('[data-test="password"]').fill('secret_sauce');
+  await page.locator('[data-test="login-button"]').click();
+  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
+  await page.screenshot({ path: 'screenshots/add_to_cart_ss/add_1_product.png', fullPage: true });
+  await page.locator('[data-test="shopping-cart-link"]').click();
+  await page.screenshot({ path: 'screenshots/add_to_cart_ss/view_cart_product.png', fullPage: true });
+  await page.locator('[data-test="continue-shopping"]').click();
+  await page.locator('[data-test="add-to-cart-sauce-labs-bike-light"]').click();
+  await page.screenshot({ path: 'screenshots/add_to_cart_ss/add_another_product.png', fullPage: true });
+  await page.locator('[data-test="shopping-cart-link"]').click();
+  await page.screenshot({ path: 'screenshots/add_to_cart_ss/view_cart_product.png', fullPage: true });
+  await page.locator('[data-test="continue-shopping"]').click();
+  await page.locator('[data-test="add-to-cart-sauce-labs-bolt-t-shirt"]').click();
+  await page.locator('[data-test="add-to-cart-sauce-labs-fleece-jacket"]').click();
+  await page.locator('[data-test="add-to-cart-sauce-labs-onesie"]').click();
+  await page.locator('[data-test="add-to-cart-test.allthethings()-t-shirt-(red)"]').click();
+  await page.screenshot({ path: 'screenshots/add_to_cart_ss/add_all_product.png', fullPage: true });
+  await page.locator('[data-test="shopping-cart-link"]').click();
+  await page.locator('[data-test="remove-sauce-labs-backpack"]').click();
+  await page.screenshot({ path: 'screenshots/add_to_cart_ss/remove_product.png', fullPage: true });
+  await page.locator('[data-test="continue-shopping"]').click();
+  await page.locator('[data-test="remove-sauce-labs-bike-light"]').click();
+  await page.screenshot({ path: 'screenshots/add_to_cart_ss/remove_product.png', fullPage: true });
+});
